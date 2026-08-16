@@ -1,0 +1,4119 @@
+@charset "utf-8";
+
+
+/*cssファイルの読み込み
+---------------------------------------------------------------------------*/
+@import url("theme.css");
+@import url("inview.css");
+
+
+/*animation11のキーフレーム設定（汎用的）
+---------------------------------------------------------------------------*/
+@keyframes animation1 {
+	0% {right: -200px;}
+	100% {right: 0px;}
+}
+
+
+/*opa1のキーフレーム設定（汎用的）
+---------------------------------------------------------------------------*/
+@keyframes opa1 {
+	0% {opacity: 0;}
+	100% {opacity: 1;}
+}
+
+
+/*全体の設定
+---------------------------------------------------------------------------*/
+body * {box-sizing: border-box;}
+html {
+	font-size: clamp(13px, 0.29vw + 11.9px, 16px);	/*画面幅375px〜1400pxの間で、13px〜16pxに可変。下でrem管理しているものも連動します。*/
+	overflow-x: hidden;
+}
+body {
+	margin: 0;padding:0;
+	font-family: var(--base-font);	/*フォント指定。theme.cssのbase-fontを読み込みます。*/
+	-webkit-text-size-adjust: none;
+	background: var(--bg-color);	/*背景色。*/
+	color: var(--bg-inverse-color);	/*文字色。theme.cssのbg-inverse-colorを読み込みます。*/
+	line-height: 2;		/*行間*/
+	overflow-x: hidden;
+}
+/*リセット*/
+figure {margin: 0;}
+dd {margin: 0;}
+nav,ul,li,ol {margin: 0;padding: 0;}
+nav ul {list-style: none;}
+
+/*table全般の設定*/
+table {border-collapse:collapse;}
+
+/*画像全般の設定*/
+img {border: none;max-width: 100%;height: auto;vertical-align: middle;}
+
+/*videoタグ*/
+video {max-width: 100%;}
+
+/*iframeタグ*/
+iframe {width: 100%;}
+
+/*他*/
+input {font-size: 1rem;}
+
+
+/*section
+---------------------------------------------------------------------------*/
+section {
+	padding: 0 var(--content-space-l);	/*上下、左右へのsection内の余白。左右については、theme.cssの--content-space-lを読み込みます。*/
+	margin: var(--content-space-l) 0;	/*上下、左右へのsectionの外側にとるマージン。上下については、theme.cssの--content-space-lを読み込みます。*/
+}
+
+
+/*リンクテキスト全般の設定
+---------------------------------------------------------------------------*/
+a {
+	color: inherit;
+	transition: 0.3s;	/*hoverまでにかける時間。0.3秒。*/
+}
+
+/*マウスオン時*/
+a:hover {
+	filter: brightness(1.1);	/*少しだけ明るくする*/
+	text-decoration: none;
+}
+
+
+/*コンテナー（サイト全体を囲むブロック）
+---------------------------------------------------------------------------*/
+#container {
+	animation: opa1 0.2s 0.2s both;  /*0.2(2つ目の数字)秒待機後、0.2(1つ目の数字)秒かけてフェードイン*/
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+}
+
+
+/*header（ロゴが入った最上段のブロック）
+---------------------------------------------------------------------------*/
+/*ヘッダー*/
+header{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+gap:2rem;
+
+height:80px;
+
+margin-bottom:3px;
+
+padding:0 var(--content-space-s);
+
+background:#eef7ff;
+
+border-bottom:1px solid #d7eaf8;
+
+box-shadow:0 2px 8px rgba(0,0,0,.05);
+
+}
+
+/*ロゴ画像*/
+header .logo {margin: 0;flex-shrink: 0;display: flex;align-items: center;}	/*ロゴ画像を縦中央に*/
+header .logo img {
+	display: block;
+	width: 200px;	/*ロゴの幅。お好みで。*/
+}
+
+
+/*メニューオーバーレイ（メニュー領域外クリックで閉じる用）
+---------------------------------------------------------------------------*/
+#menubar-overlay {
+	display: none;
+	position: fixed;
+	z-index: 99;	/*#menubar(100)の下、ページの上*/
+	top: 0;left: 0;
+	width: 100%;height: 100%;
+	background: rgba(0,0,0,0.3);	/*半透明の黒。お好みで濃さを調整。*/
+}
+
+/*noscroll（メニュー表示中のスクロール禁止用）*/
+body.noscroll {
+	overflow: hidden;
+}
+
+
+/*大きな端末で見たメニュー
+---------------------------------------------------------------------------*/
+/*メニューブロック全体の設定*/
+.large-screen #menubar {
+	font-size: 0.85rem;	/*文字サイズ85%*/
+	font-weight: bold;
+	display: flex;	/*flexにして高さを下層へ自動で伝える*/
+}
+.large-screen #menubar > nav {
+	display: flex;
+}
+.large-screen #menubar > nav > ul {
+	display: flex;
+	gap: 1.5rem;	/*メニュー同士に空けるスペース。1.5文字分。*/
+}
+
+/*メニュー１個あたりの設定*/
+.large-screen #menubar li a {
+	display: block;text-decoration: none;
+}
+
+/*トップ階層のリンクだけ縦いっぱい＋文字を中央に（ドロップダウン内リンクは対象外）*/
+.large-screen #menubar > nav > ul > li > a {
+	display: flex;
+	align-items: center;	/*文字を天地中央に*/
+	height: 100%;	/*ヘッダーの高さいっぱいに*/
+}
+
+/*ボタン*/
+.large-screen #menubar .btn a {
+	border-bottom-left-radius: 30px;	/*左下だけ角を丸く*/
+}
+/*ボタンのアイコン*/
+.large-screen #menubar .btn i {
+	margin-right: 0.4em;	/*アイコンとテキストの間に空けるスペース*/
+	font-size: 1.5em;		/*アイコンサイズ*/
+	line-height: 1;
+}
+
+
+/*大きな端末で見た場合のドロップダウンメニュー
+---------------------------------------------------------------------------*/
+/*ドロップダウン全体*/
+.large-screen #menubar ul ul {
+	text-shadow: none;
+	position: absolute;z-index: 100;
+	animation: opa1 0.5s 0.1s both;	/*0.1秒待機後、0.5秒かけてフェードイン表示*/
+}
+
+/*メニュー１個あたり*/
+.large-screen #menubar ul ul a {
+	background: rgba(0,0,0,0.8);	/*背景色。0,0,0は黒のことで0.8は色が80%出た状態。*/
+	color: #fff;			/*文字色*/
+	padding: 0.2rem 1rem;	/*上下に0.2文字分、左右に1文字分の余白*/
+	border-radius: 3px;		/*角を少しだけ丸く。*/
+	margin-top: 3px;		/*メニュー同士の間に空けるスペース*/
+}
+
+/*マウスオン時の背景色*/
+.large-screen #menubar ul ul a:hover {
+	background: rgba(0,0,0,0.5);	/*背景色*/
+}
+
+
+/*小さな端末で見たメニュー（開閉メニュー）
+---------------------------------------------------------------------------*/
+/*メニューブロック共通*/
+.small-screen #menubar {
+	animation: animation1 0.2s both;
+	position: fixed;overflow: auto;z-index: 100;
+	right: 0px;top: 0px;
+	width: 50%;	/*画面の半分の幅*/
+	height: 100%;
+	padding: 100px var(--content-space-l) 50px;	/*上下に100px、左右にtheme.cssのcontent-space-lで指定しているサイズ、下に50pxの余白*/
+	background: var(--primary-color);		/*背景色。theme.cssのprimary-colorを読み込みます。*/
+	color: var(--primary-inverse-color);	/*文字色。theme.cssのprimary-inverse-colorを読み込みます。*/
+}
+
+.small-screen #menubar {display: none;}
+
+	/*画面幅700px以下の追加指定*/
+	@media (max-width:700px) {
+
+	.small-screen #menubar {
+		width: 100%;	/*幅を100%に*/
+	}
+
+	}/*追加指定ここまで*/
+
+
+/*メニュー１個あたり*/
+.small-screen #menubar a {
+	display: block;text-decoration: none;
+	margin-bottom: 1rem;	/*下に１文字分のスペースを空ける*/
+	padding: 1rem 2rem;		/*メニュー内の余白。上下に１文字分、左右に２文字分。*/
+	border-radius: 5px;		/*角を少し丸くする*/
+	background: #fff;		/*背景色*/
+	color: #333;			/*文字色*/
+}
+
+/*ボタン*/
+.small-screen #menubar .btn a {
+	border: none;
+	background: var(--accent-color);	/*背景色。theme.cssのaccent-colorを読み込みます。*/
+	color: var(--accent-inverse-color);	/*文字色。theme.cssのaccent-inverse-colorを読み込みます。*/
+}
+/*ボタンのアイコン*/
+.small-screen #menubar .btn i {
+	margin-right: 1em;	/*アイコンとテキストの間に空けるスペース*/
+}
+
+/*子メニュー（ドロップダウンメニュー）*/
+.small-screen #menubar ul ul a {
+	margin-left: 2rem;		/*左に２文字分のスペースを空ける*/
+	padding: 0.5rem 1.5rem;	/*メニュー内の余白。上下に0.5文字分、左右に1.5文字分。*/
+}
+
+/*ドロップダウンのアイコン*/
+a.ddmenu::before {
+	font-family: "Font Awesome 6 Free";
+	font-weight: 900;
+	content: "\f078";		/*このアイコンを使う*/
+	margin-right: 1em;		/*アイコンとメニューテキストとの間に空けるスペース。1文字分。*/
+	font-size: 0.7em;		/*アイコンサイズ。70%*/
+	vertical-align: middle;
+	display: inline-block;
+	line-height: 1;
+}
+
+
+/*ドロップダウン共通（デフォルトで非表示。チラつかないよう念の為。）
+---------------------------------------------------------------------------*/
+#menubar ul ul {display: none;}
+
+
+/*３本バー（ハンバーガー）アイコン設定
+---------------------------------------------------------------------------*/
+#menubar_hdr {
+	display: none; /* デフォルトは非表示 */
+	animation: opa1 0s 0.2s both;
+	cursor: pointer;
+	position: fixed;
+	z-index: 101;
+	right: 0px;	/*右からの配置場所*/
+	top: 0px;	/*上からの配置場所*/
+	width: 70px;	/*ボタンの幅*/
+	height: 70px;	/*ボタンの高さ*/
+	border-bottom-left-radius: 10px;	/*左下の角だけ丸くする*/
+	background: var(--primary-color);	/*背景色。theme.cssのprimary-colorを読み込みます。*/
+}
+
+/*ハンバーガーアイコンの線*/
+#menubar_hdr span {
+	display: block;
+	transition: 0.3s;
+	position: absolute;
+	left: 18px;
+	width: 35px;
+	height: 2px;		/*線の高さ*/
+	background: var(--primary-inverse-color);	/*線の色。theme.cssのprimary-inverse-colorを読み込みます。*/
+}
+
+/*バツ印が出ている時のボタン色*/
+#menubar_hdr.ham {
+	background: #ff0000;	/*背景色。*/
+}
+#menubar_hdr.ham span {
+	background: #fff;	/*線の色。*/
+}
+
+/*以下変更不要*/
+#menubar_hdr span:nth-of-type(1) {
+	top: 24px;
+}
+#menubar_hdr span:nth-of-type(2) {
+	top: 34px;
+}
+#menubar_hdr span:nth-of-type(3) {
+	top: 44px;
+}
+#menubar_hdr.ham span:nth-of-type(1) {
+	transform: translateY(10px) rotate(-45deg);
+}
+#menubar_hdr.ham span:nth-of-type(2) {
+	opacity: 0;
+}
+#menubar_hdr.ham span:nth-of-type(3) {
+	transform: translateY(-10px) rotate(45deg);
+}
+
+/*小さな画面での設定*/
+.small-screen #menubar_hdr {
+	display: flex;
+}
+
+
+/*メイン画像
+---------------------------------------------------------------------------*/
+.mainimg * {margin: 0;padding: 0;}
+.mainimg .slide picture {display: block;width: 100%;height: 100%;}
+
+/*メイン画像ブロック全体*/
+.mainimg {
+	width: 100%;
+	position: relative;
+	overflow: hidden;
+}
+
+	/*画面幅700px以下の追加指定*/
+	@media (max-width:700px) {
+	
+	.mainimg {
+		display: flex;
+		flex-direction: column-reverse;	/*縦積み。上下を入れ替える。*/
+	}
+	
+	}/*追加指定ここまで*/
+
+
+/*3枚の画像を入れるボックス*/
+.mainimg .image {
+	position: relative;
+}
+
+/*３枚の画像の共通設定*/
+.mainimg .slide {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	transition: opacity 1s;	/*ここの1s（＝1秒）を変更すると、フェードのスピードを変更できます。１枚が表示される時間はjsで指定できます。*/
+	overflow: hidden;
+}
+
+/*１枚目画像（変更不要）*/
+.mainimg .img1 {
+	position: relative;width: 100%;height: auto;
+}
+
+/*画像全般（変更不要）*/
+.mainimg .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;			/*画像をコンテナのサイズに合わせてクリップ*/
+    object-position: center;	/*画像の中心を基準に*/
+	transform: scale(1);		/*開始時点での画像サイズ。100%。*/
+	transform-origin: center;
+	will-change: transform;
+}
+
+/*徐々に拡大*/
+.mainimg .slide.zoom img {
+	transform: scale(1.07);	/*終了時点での画像サイズ。107%。*/
+}
+
+/*テキストブロック（写真の上に重ねる）*/
+.mainimg .text {
+	position: absolute;
+	left: 0px;
+	width: 45%;		/*テキストブロックの幅。お好みで。*/
+	height: 100%;
+	z-index: 2;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 2rem;
+	padding-left: 5vw;	/*左に5%の余白をあける*/
+}
+
+	/*画面幅700px以下の追加指定*/
+	@media (max-width:700px) {
+
+	/*テキストブロックは写真の下に通常配置で並べる*/
+	.mainimg .text {
+		position: static;
+		width: 100%;
+		padding: 2rem 1rem;
+		align-items: center;
+		text-align: center;
+	}
+
+	}/*追加指定ここまで*/
+
+
+/*見出し*/
+.mainimg .text h1 {
+	font-weight: 500;	/*文字の太さ。200〜900まで指定できます。大きいほど太字に。*/
+	font-size: max(18px, 5vw);	/*文字サイズ。18pxより小さくならない。3は可変サイズなのでお好みで。*/
+	line-height: 1.5;		/*行間を狭く*/
+	letter-spacing: 0.1em;	/*文字間隔を少しだけ広く*/
+}
+
+	/*画面幅700px以下の追加指定*/
+	@media (max-width:700px) {
+
+	/*見出しの改行を無効にして１行にする*/
+	.mainimg .text h1 br {
+		display: none;
+	}
+
+	}/*追加指定ここまで*/
+
+
+/*説明文*/
+.mainimg .text p {
+	font-size: 0.9rem;	/*文字サイズ90%*/
+}
+
+/*ボタンブロック*/
+.mainimg .btn-container {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;		/*2個以上ボタンを並べた場合の、間に空けるスペース。*/
+	font-size: 1.1rem;	/*文字サイズ1.1倍*/
+}
+
+
+/*現在表示中（インジケーター）のボタン
+---------------------------------------------------------------------------*/
+/*全体*/
+.mainimg .slide-indicators {
+    text-align: center;
+	position: absolute;
+	z-index: 3;
+	width: 100%;
+	bottom: 2vw;	/*ボタンの配置場所*/
+	left: 0px;
+}
+/*１個あたり*/
+.mainimg .indicator {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background: #ccc;	/*未アクティブ時のボタン色*/
+    border-radius: 50%;
+    margin: 0 5px;
+    cursor: pointer;
+}
+.mainimg .indicator.active {
+    background: #d00000;	/*アクティブ時のボタン色*/
+}
+
+
+/*ボタン
+---------------------------------------------------------------------------*/
+.btn a {
+	display: inline-flex;		/*文字とSVG矢印を横並びにする*/
+	align-items: center;		/*縦位置を中央に揃える*/
+	text-decoration: none;
+	background: var(--primary-color);		/*背景色。theme.csのprimary-colorを読み込みます。*/
+	color: var(--primary-inverse-color);	/*文字色。theme.csのprimary-inverse-colorを読み込みます。*/
+	border: 1px solid var(--primary-color);	/*枠線の幅、線種、var以降は色の指定で、theme.cssのprimary-colorを読み込みます。*/
+	padding: 0.4rem 1.5rem;	/*上下に0.4文字分、左右に1.5文字分の余白*/
+	font-weight: bold;		/*太字に*/
+}
+
+/*背景が白いタイプのボタン*/
+.btn.inverse a {
+	background: var(--primary-inverse-color);	/*背景色。theme.csのprimary-inverse-colorを読み込みます。*/
+	color: var(--primary-color);				/*文字色。theme.csのprimary-colorを読み込みます。*/
+}
+
+/*「→」のみのボタン*/
+.btn-arrow a {
+	display: block;text-decoration: none;
+	padding-right: 0.5rem;
+	color: var(--primary-color);	/*矢印の色。theme.cssのprimary-colorを読み込みます。*/
+}
+
+/*矢印アイコン（SVG・共通）*/
+.arrow {
+	display: inline-block;
+	width: 2em;					/*矢印ブロック全体の長さ。文字サイズに連動*/
+	height: 0.5em;				/*矢印の高さ*/
+	vertical-align: middle;
+	fill: none;
+	stroke: currentColor;		/*親の文字色を継ぐ*/
+	stroke-width: 1;			/*線の太さ。明朝・細字に合わせて細め*/
+	stroke-linecap: square;
+	stroke-linejoin: miter;
+	overflow: visible;
+	transition: transform 0.35s ease;
+}
+
+/*マウスオン時に矢印が右に動く*/
+a:hover .arrow {
+	transform: translateX(6px);
+}
+
+
+/*contents
+---------------------------------------------------------------------------*/
+#contents {
+	flex: 1;
+	min-height: 0;
+}
+
+
+/*main
+---------------------------------------------------------------------------*/
+main {
+	container-type: inline-size;
+}
+
+/*h2*/
+main h2 {
+	line-height: 1.5;
+	display: flex;
+	flex-direction: column-reverse;
+	gap: 0.8rem;
+	letter-spacing: 0.1em;
+	margin-top: 0;
+	font-weight: 500;	/*テキストの太さ。200〜900指で定可能。*/
+}
+
+/*上のライン*/
+main h2::before {
+	content: "";
+	display: block;
+	width: 3rem;	/*幅。3文字分。お好みで。*/
+	height: 1px;	/*高さ。お好みで。*/
+	background: var(--primary-color);	/*線の色。theme.cssのprimary-colorを読み込みます。*/
+}
+
+/*ライン無しにしたい場合*/
+main h2.no-border::before {
+	display: none;
+}
+
+/*センタリング時*/
+main h2.c {
+	width: fit-content;
+	margin-inline: auto;
+	text-align: center;
+}
+
+/*センタリング時のライン*/
+main h2.c::before {
+	margin-inline: auto;
+}
+
+/*h2内のspan*/
+main h2 span {
+	display: block;
+	font-size: 0.7rem;	/*文字サイズ70%*/
+	letter-spacing: 0.1em;	/*文字間隔を少しだけ広く*/
+	color: var(--primary-color);	/*文字色。theme.cssのprimary-colorを読み込みます。*/
+}
+
+/*main内で使用するul,ol要素（リストタグ）*/
+main ul,main ol {
+	margin-left: 2rem;
+	margin-right: 2rem;
+}
+
+
+/*list1（「事業内容」「私たちの強み」で使用）
+---------------------------------------------------------------------------*/
+.list1 * {margin: 0;padding: 0;}
+
+/*ボックス全体*/
+.list1 {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));	/*3列*/
+	gap: 1.5rem;		/*ボックス同士の間に空けるスペース。1.5文字分。*/
+}
+
+	/*画面幅600px以下の追加指定*/
+	@media (max-width:600px) {
+	
+	/*で1列に*/
+	.list1 {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	}/*追加指定ここまで*/
+
+
+/*ボックス１個あたり*/
+.list1 .list {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;	/*ボックス直下のブロック同士に空けるスペース。1文字分。*/
+	border: 1px solid var(--bg-border-color);	/*枠線の幅、線種、var以降は色の指定でtheme.cssのbg-border-colorを読み込みます。*/
+	border-radius: 5px;	/*角を少しだけ丸く*/
+	padding: 1rem;		/*ボックス内の余白*/
+}
+
+/*テキストボックス*/
+.list1 .list .text {
+	flex: 1;
+	display: flex;
+	flex-direction: column;	/*テキストボックス内を縦積みに*/
+	gap: 0.5rem;	/*見出しと説明文の間に空けるスペース。0.5文字分。*/
+}
+
+/*h4見出し*/
+.list1 .list h4 {
+	font-size: 1.1rem;	/*文字サイズ1.1倍。*/
+	line-height: 1.5;
+}
+
+/*説明文*/
+.list1 .list p {
+	line-height: 1.5;	/*行間を少し狭く*/
+	font-size: 0.9rem;	/*文字サイズ90%*/
+}
+
+/*ボタン*/
+.list1 .list .btn a {
+	display: block;
+	text-align: center;
+}
+
+/*写真ではなくアイコンで使う場合*/
+/* Icon 福利厚生 - không có vòng tròn */
+.list1 .list .image.icon {
+
+    margin:0 auto 20px;
+
+    text-align:center;
+
+    width:auto;
+    height:auto;
+
+    line-height:normal;
+
+    border-radius:0;
+
+    background:none;
+
+    color:#0066cc;
+
+}
+
+
+/* Icon size */
+.list1 .list .image.icon i {
+
+    font-size:3rem;
+
+    color:#0066cc;
+
+}
+
+
+/* Hover icon */
+.benefit-card:hover .image.icon i {
+
+    color:#004a99;
+
+    transform:scale(1.15);
+
+    transition:0.3s;
+
+}
+
+
+/* Ảnh nếu có */
+.list1 .image img {
+
+    width:300px;
+
+    height:200px;
+
+    object-fit:cover;
+
+    display:block;
+
+    margin:0 auto;
+
+}
+.c {
+    text-align: center !important;
+}
+
+/*list2（「ご支援の流れ」ブロック）
+---------------------------------------------------------------------------*/
+.list2 * {margin: 0;padding: 0;}
+
+/*ボックス全体*/
+.list2 {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 2rem;
+}
+
+	/*画面幅700px以下の追加指定*/
+	@media (max-width:700px) {
+
+	.list2 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));	/*2列*/
+		gap: 1rem;	/*ボックス同士の間に空けるスペース。1文字分。*/
+	}
+
+	}/*追加指定ここまで*/
+
+
+/*ナンバー*/
+.list2 .no {
+	text-align: center;
+	color: var(--accent-color);	/*文字色。theme.cssのaccent-colorを読み込みます。*/
+	font-size: 1.5rem;			/*文字サイズ。1.5倍。*/
+	font-family: var(--accent-font), var(--base-font);	/*theme.cssのaccent-fontに指定したフォントを読み込む。読み込めなければbase-fontで指定したフォントを読み込む。*/
+}
+
+/*アイコンブロック*/
+.list2 .image {
+	width: 4rem;		/*幅。4文字分。*/
+	line-height: 4rem;	/*高さ。4文字分。*/
+	text-align: center;
+	margin: 0 auto;
+}
+/*アイコン*/
+.list2 .image i {
+	color: var(--primary-color);	/*文字色。theme.cssのprimary-colorを読み込みます。*/
+	font-size: 1.5rem;	/*アイコンサイズ。1.5倍。*/
+}
+
+/*h4見出し*/
+.list2 h4 {
+	color: var(--primary-color);	/*文字色。theme.cssのprimary-colorを読み込みます。*/
+}
+
+/*文章*/
+.list2 .text {
+	text-align: center;	/*テキストをセンタリング。*/
+}
+.list2 .text p {
+	font-size: 0.8em;	/*文字サイズ。親要素の80%。*/
+	line-height: 1.5;	/*行間*/
+}
+
+/*最後のリスト以外に「▷」アイコンを入れる*/
+.list2 > div:not(:last-child)::after {
+	font-family: "Font Awesome 6 Free";
+	content: "\f0da";	/*Font Awesomeのこのマークを表示させます*/
+	font-weight: 900;
+	position: absolute;
+	right: -3rem;	/*アイコンを入れ替えたり、サイズを変更する際は、ここを微調整してみてください。*/
+	top: 50%;
+	transform: translate(-50%, -50%);
+	color: var(--primary-color);
+	opacity: 0.5;	/*色を50%だけ出す*/
+	line-height: 1;
+	font-size: 1.5rem;	/*アイコンサイズ。1.5倍。*/
+}
+
+	/*画面幅700px以下の追加指定*/
+	@media (max-width:700px) {
+
+	.list2 > div:not(:last-child)::after {
+		content: "";	/*アイコンを消す*/
+	}
+
+	}/*追加指定ここまで*/
+
+
+/*flex1（「SERVICES」と「PEOPLE」で使用。）
+---------------------------------------------------------------------------*/
+/*ブロック全体*/
+.flex1 {
+	display: flex;	/*横並びに*/
+	align-items: center;	/*上下中央に配置*/
+	gap: 6vw;		/*テキストと写真の間に空けるスペース。画面幅の6%。*/
+}
+
+/*逆配置*/
+.flex1.reverse {
+	flex-direction: row-reverse;
+}
+
+	/*画面幅700px以下の追加指定*/
+	@media (max-width:700px) {
+
+	.flex1,
+	.flex1.reverse {
+		flex-direction: column;	/*縦積みに*/
+		align-items: flex-start;
+	}
+
+	}/*追加指定ここまで*/
+
+
+/*画像ブロック*/
+.flex1 .image {
+	width: 50%;	/*幅。お好みで。*/
+	position: relative;
+}
+
+	/*画面幅700px以下の追加指定*/
+	@media (max-width:700px) {
+
+	.flex1 .image {
+		width: 100%;
+	}
+
+	}/*追加指定ここまで*/
+
+
+/*画像*/
+.flex1 .image img {
+	display: block;
+}
+
+/*画像左下の装飾テキスト*/
+.flex1 .image span {
+	position: absolute;
+	bottom: -0.6em;	/*画像に対しての下からの配置。マイナスがついているので本来と逆の方向に。*/
+	left: -0.4em;	/*画像に対しての左からの配置。マイナスがついているので本来と逆の方向に。*/
+	font-size: clamp(2rem, 6vw, 5rem);	/* 画面幅で滑らかに伸縮（最小2rem〜最大5rem） */
+	line-height: 1;
+	opacity: 0.1;	/*色を10%だけ出す。お好みで。*/
+	font-family: var(--accent-font), var(--base-font);	/*theme.cssのaccent-fontに指定したフォントを読み込む。読み込めなければbase-fontで指定したフォントを読み込む。*/
+}
+
+/*テキストブロック*/
+.flex1 .text {
+	flex: 1;
+}
+
+
+/*bg-image1（フッターの上にあるCONTACTブロック）
+---------------------------------------------------------------------------*/
+/*ブロック全体*/
+.bg-image1 {
+	display: flex;	/*横並びに*/
+	gap: 1rem;
+	margin-inline: calc(-1 * var(--content-space-l));
+	background: var(--primary-light-color);	/*背景色。thtme.cssのprimary-light-colorを読み込みます。*/
+}
+
+	/*画面幅700px以下の追加指定*/
+	@media (max-width:700px) {
+
+	.bg-image1 {
+		flex-direction: column;	/*縦積みに*/
+		padding: var(--content-space-l);
+	}
+
+	}/*追加指定ここまで*/
+
+
+/*画像ブロック*/
+.bg-image1 .image {
+	width: 50%;	/*幅。お好みで。*/
+	position: relative;
+}
+
+	/*画面幅700px以下の追加指定*/
+	@media (max-width:700px) {
+
+	.bg-image1 .image {
+		width: 100%;
+		position: static;
+	}
+
+	}/*追加指定ここまで*/
+
+
+/*画像*/
+.bg-image1 .image img {
+	display: block;
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	mask-image: linear-gradient(to right, transparent, black 50%);/*グラデーションマスク。くっきり画像を出したいなら、この行と、下の１行をまとめて削除。*/
+	-webkit-mask-image: linear-gradient(to right, transparent, black 50%);
+}
+
+	/*画面幅700px以下の追加指定*/
+	@media (max-width:700px) {
+
+	.bg-image1 .image img {
+		position: static;
+		mask-image: none;/*グラデーションのマスク解除*/
+		-webkit-mask-image: none;
+	}
+	
+	}/*追加指定ここまで*/
+
+
+/*テキストブロック*/
+.bg-image1 .text {
+	flex: 1;
+	padding: 5rem 2rem 4rem var(--content-space-l);	/*テキストの余白。上に5文字分、右に2文字分、下に4文字分、左はtheme.cssのcontent-space-lを読み込みます。*/
+}
+
+	/*画面幅700px以下の追加指定*/
+	@media (max-width:700px) {
+
+	.bg-image1 .text {
+		padding: 0;
+	}
+
+	}/*追加指定ここまで*/
+
+
+/*ボタンブロック*/
+.bg-image1 .btn-container p {margin: 0;padding: 0;}
+.bg-image1 .btn-container {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;		/*2個以上ボタンを並べた場合の、間に空けるスペース。*/
+}
+
+
+/*form-simple
+---------------------------------------------------------------------------*/
+.contact-form-block {
+    width: 100%;
+}
+
+.form-global-error {
+    border: 1px solid #f0c2c2;
+    background: #fff4f4;
+    color: #9b2e2e;
+}
+
+.js-ajax-form[hidden] {
+    display: none !important;
+}
+
+.form-row + .form-row {
+    margin-top: 1.25rem;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.55rem;
+    font-weight: 700;
+    color: #1f2947;
+    line-height: 1.5;
+}
+
+.required-badge {
+    display: inline-block;
+    margin-left: 0.45rem;
+    padding: 0.12rem 0.45rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #fff;
+    background: #d94c4c;
+    vertical-align: middle;
+}
+
+.contact-form-inner input[type="text"],
+.contact-form-inner input[type="email"],
+.contact-form-inner input[type="tel"],
+.contact-form-inner input[type="file"],
+.contact-form-inner select,
+.contact-form-inner textarea {
+
+    width: 100%;
+
+    appearance: none;
+
+    border: 1px solid #cbd9ee;
+
+    border-radius: 8px;
+
+    padding: 0.95rem 1rem;
+
+    background: #fff;
+
+    font: inherit;
+
+    line-height: 1.6;
+
+    color: #222;
+
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                background-color 0.2s ease;
+
+    box-sizing: border-box;
+}
+
+
+.contact-form-inner textarea {
+
+    resize: vertical;
+
+    min-height: 12em;
+}
+
+
+.contact-form-inner input[type="text"]:focus,
+.contact-form-inner input[type="email"]:focus,
+.contact-form-inner input[type="tel"]:focus,
+.contact-form-inner input[type="file"]:focus,
+.contact-form-inner select:focus,
+.contact-form-inner textarea:focus {
+
+    outline: none;
+
+    border-color: #0066cc;
+
+    box-shadow: 0 0 0 4px rgba(0,102,204,0.12);
+
+}
+.select-inline-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.75rem;
+}
+
+.select-inline {
+    width: 100%;
+}
+
+.check-group,
+.radio-group {
+    display: grid;
+    gap: 0.7rem;
+}
+
+.check-item,
+.radio-item,
+.check-single {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    line-height: 1.6;
+}
+
+.check-item input,
+.radio-item input,
+.check-single input {
+    margin-top: 0.3rem;
+    flex-shrink: 0;
+}
+
+.form-help-text,
+.form-file-reset-text {
+    margin: 0.45rem 0 0;
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+
+.form-row.is-error input[type="text"],
+.form-row.is-error input[type="email"],
+.form-row.is-error input[type="file"],
+.form-row.is-error select,
+.form-row.is-error textarea {
+    border-color: #d94c4c;
+    background: #fff8f8;
+}
+
+.form-row.is-error .form-label,
+.form-row.is-error .check-single,
+.form-row.is-error .check-item,
+.form-row.is-error .radio-item {
+    color: #972f2f;
+}
+
+.form-error-text {
+    margin: 0.45rem 0 0;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: #b23838;
+}
+
+.form-actions {
+    margin-top: 1.8rem;
+	text-align: center;
+}
+
+/*個人情報同意チェックを中央寄せ*/
+.form-row.js-privacy-row .check-single {
+	display: flex;
+	width: fit-content;
+	margin: 0 auto;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+/*送信ボタン*/
+.submit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 13em;
+    min-height: 56px;
+    border: none;
+    border-radius: 999px;
+    padding: 0.85rem 2rem;
+    background: linear-gradient(135deg, #2f55d4 0%, #5d7bff 100%);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 12px 24px rgba(47, 85, 212, 0.18);
+}
+
+.submit-button:hover {
+    transform: translateY(-1px);
+}
+
+.submit-button:disabled {
+    opacity: 0.7;
+    cursor: wait;
+    transform: none;
+}
+
+.hp-field {
+    position: absolute !important;
+    left: -9999px !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+}
+
+@media (max-width: 767px) {
+    .contact-form-inner {
+        border-radius: 22px;
+    }
+
+    .select-inline-group {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .js-date-select-group[data-date-mode="ymd"] .select-inline-group {
+        grid-template-columns: 1fr;
+    }
+
+    .submit-button {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+/*郵便番号・都道府県はPCで少し短くする*/
+@media (min-width: 768px) {
+
+	.h-adr input[name="postal_code"],
+	.h-adr input[name="address_pref"] {
+		width: min(100%, 10rem);
+	}
+
+}
+
+/*プルダウンを見た目でわかりやすくする*/
+.h-adr select {
+	-webkit-appearance: none;
+	appearance: none;
+	padding-right: 2.6rem;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23666' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 0.9rem center;
+	background-size: 0.8rem auto;
+	cursor: pointer;
+}
+
+
+/*free1（色々なレイアウト用）
+---------------------------------------------------------------------------*/
+/*ボックス内のh4*/
+.free1 h4{
+	margin: 0;
+	font-size: 1.1rem;
+}
+
+/*画像の影をつける場合*/
+.shadow {
+	box-shadow: 4vw 4vw rgba(0,0,0,0.05);	/*右へ、下へ、0,0,0は黒のことで0.05は5%だけ色が出た状態。*/
+}
+
+/*画像と文字を囲むブロック*/
+.free1 .list {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr)); /* 12等分 */
+	gap: 5vw; /*要素間の隙間。画面幅100% = 100vwです。お好みで。*/
+	margin-bottom: 5vw;	/*下に空けるスペース。お好みで。*/
+	grid-auto-flow: dense;
+}
+.free1 .list:last-child {
+  margin-bottom: 0;	/*最後のブロックの下マージンをなくす*/
+}
+
+/*imageとtextの設定*/
+.free1 .image,
+.free1 .text {
+	align-self: center;
+	position: relative;
+}
+
+/*画像をグリッド幅いっぱいに広げる*/
+.free1 img {
+	max-width: 100%;
+	width: 100%;
+	height: auto;
+	display: block;
+}
+
+/*imageのみの設定*/
+.free1 .image {
+	grid-column: 1 / -1;
+}
+
+/*textのみの設定*/
+.free1 .text {
+	grid-column: 1 / -1;
+}
+
+/*image-wide（横長で使う場合）*/
+.free1 .image-wide {
+	grid-column: 1 / -1;
+}
+
+/*image-01*/
+.free1 .image-01 {
+	grid-column: 8 / -1;
+}
+/*.text-01*/
+.free1 .text-01 {
+	grid-column: 1 / 8;
+}
+/*image-01（左右入れ替え用）*/
+.free1 .list.reverse .image-01 {
+	grid-column: 1 / 6;
+}
+/*text-01（左右入れ替え用）*/
+.free1 .list.reverse .text-01 {
+	grid-column: 6 / -1;
+}
+
+/*image-02*/
+.free1 .image-02 {
+	grid-column: 1 / 10;
+}
+/*text-02*/
+.free1 .text-02 {
+	grid-column: 1 / 10;
+}
+/*image-02（左右入れ替え用）*/
+.free1 .list.reverse .image-02 {
+	grid-column: 4 / -1;
+}
+/*text-02（左右入れ替え用）*/
+.free1 .list.reverse .text-02 {
+	grid-column: 4 / -1;
+}
+
+	/*画面幅500px以下の追加指定*/
+	@media screen and (max-width:500px) {
+
+	/*画像と文字を囲むブロック*/
+	.free1 .list {
+		display: block;
+		margin-bottom: 3rem;
+	}
+	
+	}/*追加指定ここまで*/
+
+
+/*サムネイルスライドショー
+---------------------------------------------------------------------------*/
+/*スライドショー全体を囲むブロック*/
+.slideimg {
+	overflow-x: hidden;
+}
+
+/*スライドショーが２段続く場合に、上下間に1文字分のスペースを空ける。*/
+.slideimg + .slideimg {
+	margin-top: 1rem;
+}
+
+/*画像たちを囲むブロック*/
+.slideimg .img {
+	display: flex;
+	overflow: hidden;
+}
+
+/*段違いに配置（偶数版目だけ上に２文字分のスペースをとる）*/
+.slideimg .img div:nth-of-type(even) {
+	margin-top: 2rem;
+}
+
+/*画像1個あたり*/
+.slideimg .img > div {
+	padding: 0 0.5rem;	/*左右で合計1remぶんの見た目余白*/
+}
+
+/*右から左へ、左から右へ、のアニメーション*/
+.slideimg .rtl, .slideimg .ltr {
+	animation-timing-function: linear;
+	animation-iteration-count: infinite;
+}
+
+.slideimg .rtl {animation-name: slide-rtl;}
+.slideimg .ltr {animation-name: slide-ltr;}
+
+@keyframes slide-rtl {
+0% {transform: translateX(0);}
+100% {transform: translateX(-50%);}
+}
+
+@keyframes slide-ltr {
+0% {transform: translateX(-50%);}
+100% {transform: translateX(0);}
+}
+
+
+/*news（お知らせ）
+---------------------------------------------------------------------------*/
+dl.news * {margin: 0;padding: 0;}
+
+/*日付*/
+dl.news dt {
+	display: flex;
+}
+
+	/*画面幅900px以上の追加指定*/
+	@media (min-width: 900px){
+
+	dl.news {
+		display: grid;
+		grid-template-columns: max-content minmax(0, 1fr);	/*日付幅は最大の文字数幅に自動調整し、右側テキストは残り一杯使う。*/
+		gap: 0 2rem;	/*2remが、日付とテキストとの間に空けるスペース。お好みで。*/
+		align-items: start;
+	}
+
+	}/*追加指定ここまで*/
+
+
+/*フッター
+---------------------------------------------------------------------------*/
+footer ul {list-style: none;margin: 0;padding: 0;}
+footer p {margin: 0;}
+footer a {text-decoration: none;}
+
+/*フッターボックス全体（1カラム）*/
+footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 3rem;			/*footer直下のボックスの間に空けるスペース。２文字分。*/
+	font-size: 0.8rem;	/*文字サイズ80%*/
+	padding: var(--content-space-s);	/*ボックス内の余白。theme.cssのcontent-space-sを読み込みます。*/
+	border-top: 1px solid var(--bg-border-color);	/*上の線の幅、線種、var以降は色の指定でtheme.cssのbg-border-colorを読み込みます。*/
+}
+
+/*ロゴの最大幅*/
+footer .logo {
+	max-width: 150px;
+}
+
+/*footer内アイコンの右マージン（電話アイコン、メールアイコン等）*/
+footer i {
+	margin-right: 0.5rem;
+}
+
+/*footer内の各ブロック共通レイアウト（縦並び）*/
+footer > div {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+/*フッターメニュー*/
+footer .menu {
+	flex-direction: row;	/*縦並びから横並びに上書き*/
+	gap: 3vw;	/*中身（ulメニュー等）同士の間に空けるスペース。3%。*/
+}
+
+/*メニューの見出し*/
+footer .title {
+	font-weight: bold;
+	margin-bottom: 0.5em;
+}
+
+/*Copyright部分（常に全カラムまたいで中央配置）*/
+footer small {
+	width: 100%;
+	display: block;
+	text-align: center;
+	font-size: 0.8rem;
+}
+
+
+/*SNSアイコン
+---------------------------------------------------------------------------*/
+.sns {
+	list-style: none;
+	margin: 0;padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;		/*アイコン同士のマージン的な要素。１文字分。*/
+}
+
+.sns i {
+	font-size: 20px;	/*アイコンサイズ*/
+}
+
+
+/*著作部分（※意図的に見えなくしたりしないで下さい。規約違反になります。）
+---------------------------------------------------------------------------*/
+.pr a {
+	text-decoration: none;display: block;
+	background: rgba(0,0,0,0.5);
+	color: #ccc;
+	text-align: right;
+	padding: 0.5rem 1rem;
+	font-size: 0.8rem;
+}
+.pr a::before {
+	font-family: "Font Awesome 6 Free";
+	content: "\e2ca";
+	font-weight: 900;
+	margin-right: 0.5em;
+}
+
+
+/*PAGE TOP（↑）設定
+---------------------------------------------------------------------------*/
+.pagetop-show {display: block;}
+
+/*ボタンの設定*/
+.pagetop a {
+	display: block;text-decoration: none;text-align: center;z-index: 99;
+	animation: opa1 1s 0.4s both;
+	position: fixed;	/*スクロールに追従しない(固定で表示)為の設定*/
+	right: 20px;		/*右からの配置場所指定*/
+	bottom: 20px;		/*下からの配置場所指定*/
+	color: #fff;		/*文字色*/
+	font-size: 1.5rem;	/*文字サイズ*/
+	background: rgba(0,0,0,0.2);	/*背景色。0,0,0は黒の事で0.2は色が20%出た状態。*/
+	width: 60px;		/*幅*/
+	line-height: 60px;	/*高さ*/
+	border-radius: 50%;	/*円形にする*/
+}
+
+
+/*bg1-border-parts
+---------------------------------------------------------------------------*/
+.bg1-border-parts {
+	border-top: 1px solid var(--bg-border-color);		/*上の線の幅、線種、var以降は色の事でtheme.cssのbg-border-colorを読み込みます。*/
+	border-bottom: 1px solid var(--bg-border-color);	/*下の線の幅、線種、var以降は色の事でtheme.cssのbg-border-colorを読み込みます。*/
+}
+
+/*bg1-parts
+---------------------------------------------------------------------------*/
+.bg1-parts {
+	background: var(--bg-inverse-color);	/*文字色。theme.cssのbg-inverse-colorを読み込みます。*/
+	color: var(--bg-color);		/*背景色。theme.cssのbg-colorを読み込みます。*/
+}
+
+/*bg1-primary-light-parts
+---------------------------------------------------------------------------*/
+.bg1-primary-light-parts {
+	background: var(--primary-light-color);		/*背景色。theme.cssのprimary-light-colorを読み込みます。*/
+	color: var(--primary-light-inverse-color);	/*文字色。theme.cssのprimary-light-inverse-colorを読み込みます。*/
+}
+
+/*bg1-light
+---------------------------------------------------------------------------*/
+.bg1-light-parts {
+	background: var(--light-color);		/*背景色。theme.cssのlight-colorを読み込みます。*/
+	color: var(--light-inverse-color);	/*背景色。theme.cssのlight-inverse-colorを読み込みます。*/
+}
+
+/*bg-parts（bg1-primary-parts、bg1-light-parts、bg1-accent-partsとセットで使います）
+---------------------------------------------------------------------------*/
+.bg-parts {
+	padding-top: var(--content-space-l);		/*ボックス内の上に空ける余白。theme.cssのcontent-space-lを読み込みます。*/
+	padding-bottom: var(--content-space-l);	/*ボックス内の下に空ける余白。theme.cssのcontent-space-lを読み込みます。*/
+}
+
+/*背景色が続く場合に隙間を空けない*/
+.bg-parts + .bg-parts {
+	margin-top: calc(-1 * var(--content-space-l)) !important;
+}
+
+
+/*section内で画面両サイドいっぱいまで広げる場合（marginのみでもいいが安定版に）
+---------------------------------------------------------------------------*/
+.bleed-x-parts {
+	--bleed-x: var(--content-space-l);	/*エイリアスに*/
+	width: calc(100% + (var(--bleed-x) * 2));	/*section内容の幅＋両サイドpadding（対象要素の幅）*/
+	margin-left: calc(var(--bleed-x) * -1);
+	margin-right: calc(var(--bleed-x) * -1);
+	max-width: none;
+}
+
+
+/*左右によせる専用
+---------------------------------------------------------------------------*/
+.bleed-left-parts {
+	width: calc(100% + var(--content-space-l));
+	margin-left: calc(-1 * var(--content-space-l));
+}
+.bleed-right-parts {
+	width: calc(100% + var(--content-space-l));
+	margin-right: calc(-1 * var(--content-space-l));
+}
+
+
+/*その他
+---------------------------------------------------------------------------*/
+.color-check, .color-check a {color: #ff0000 !important;}
+.l {text-align: left !important;}
+.c {text-align: center !important;}
+.r {text-align: right !important;}
+.ws {width: 100%;display: block;}
+.wl {width: 100%;display: block;}
+.mt0 {margin-top: 0px !important;}
+.mb0 {margin-bottom: 0px !important;}
+.mb1rem {margin-bottom: 1rem !important;}
+.mb3rem {margin-bottom: 3rem !important;}
+.mb30 {margin-bottom: 30px !important;}
+.look {display: inline-block;padding: 0px 10px;background: rgba(0,0,0,0.7);color: #fff; border-radius: 3px;margin: 5px 0; word-break: break-all;}
+.small {font-size: 0.85em;}
+.large {font-size: 1.6em; letter-spacing: 0.1em;}
+.pc {display: none;}
+.dn {display: none !important;}
+.block {display: block !important;}
+.is-clip {overflow: hidden;}
+
+/*大きな画面の場合*/
+.large-screen .ws {width: 50%;}
+.large-screen .sh {display: none;}
+.large-screen .pc {display: block;}
+
+.job-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+    margin-top:50px;
+}
+
+.job-card{
+    background:#fff;
+    border-radius:15px;
+    padding:35px 25px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.job-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 12px 25px rgba(0,0,0,.12);
+}
+
+.job-card i{
+    font-size:50px;
+    color:#0099cc;
+    margin-bottom:20px;
+}
+
+.job-card h3{
+    margin-bottom:15px;
+    font-size:24px;
+    color:#333;
+}
+
+.job-card p{
+    font-size:15px;
+    line-height:1.8;
+    color:#666;
+}
+
+/* Tablet */
+@media(max-width:900px){
+    .job-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+/* Mobile */
+@media(max-width:600px){
+    .job-grid{
+        grid-template-columns:1fr;
+    }
+}
+/* 採用プロセス */
+.list2 {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 50px;
+}
+
+
+/* từng bước */
+.list2 .list {
+    width: 180px;
+    height: 220px;
+    background: #ffffff;
+    border-radius: 20px;
+    text-align: center;
+    padding: 25px 15px;
+    position: relative;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+
+/* hover */
+.list2 .list:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+
+/* số thứ tự */
+.list2 .no {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 45px;
+    height: 45px;
+    line-height:45px;
+
+    border-radius:50%;
+    background:#0066cc;
+    color:white;
+
+    font-size:18px;
+    font-weight:bold;
+}
+
+
+/* icon */
+.list2 .image {
+    margin-top:25px;
+    margin-bottom:20px;
+}
+
+
+.list2 .image i {
+    font-size: 60px;
+    color: #0070c9;
+}
+
+.list2 .list:hover .image i {
+    color: #004a8f;
+    transform: scale(1.15);
+}
+
+/* chữ */
+.list2 .text h4 {
+    font-size:18px;
+    color:#333;
+    line-height:1.6;
+    font-weight:bold;
+}
+
+
+/* đường nối giữa các bước */
+.list2 .list:not(:last-child)::after {
+    content:"";
+    position:absolute;
+
+    right:-38px;
+    top:50%;
+
+    width:45px;
+    height:2px;
+
+    background:#0066cc;
+}
+
+
+/* mobile */
+@media(max-width:768px){
+
+    .list2 {
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .list2 .list:not(:last-child)::after {
+        display:none;
+    }
+}
+
+/* 福利厚生カード */
+.benefit-card {
+
+    background:#eef6ff;
+
+    border-radius:20px;
+
+    padding:35px 25px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+
+    transition:all 0.3s ease;
+
+    height:100%;
+
+}
+
+
+/* Khi rê chuột */
+.benefit-card:hover {
+
+    transform:translateY(-12px);
+
+    box-shadow:0 15px 35px rgba(0,0,0,0.18);
+
+}
+
+
+/* Icon */
+.benefit-card .icon {
+
+    font-size:45px;
+
+    color:#0066cc;
+
+    margin-bottom:20px;
+
+}
+
+
+/* Tiêu đề */
+.benefit-card h4 {
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    color:#333;
+
+}
+
+
+/* Nội dung */
+.benefit-card p {
+
+    color:#555;
+
+    line-height:1.8;
+
+}
+
+/* ==========================
+   仕事内容カード
+========================== */
+
+.job-list {
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:30px;
+
+}
+
+
+/* Card */
+.job-card {
+
+    background:#fff;
+
+    border:2px solid #b8dcff;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+
+    transition:all 0.3s ease;
+
+}
+
+
+
+/* Hover nổi lên */
+.job-card:hover {
+
+    transform:translateY(-12px);
+
+    border-color:#0066cc;
+
+    box-shadow:0 15px 35px rgba(0,102,204,0.25);
+
+}
+
+
+
+/* Ảnh */
+.job-card .image img {
+
+    width:100%;
+
+    height:220px;
+
+    object-fit:cover;
+
+    border-radius:15px;
+
+}
+
+
+
+/* Tiêu đề */
+.job-card h4 {
+
+    margin-top:20px;
+
+    font-size:22px;
+
+    font-weight:bold;
+
+    color:#004a99;
+
+}
+
+
+
+/* Nội dung */
+.job-card .text p {
+
+    color:#555;
+
+    line-height:1.8;
+
+}
+
+
+
+/* Nút 詳しく見る */
+.job-card .btn {
+
+    text-align:center;
+
+    margin-top:20px;
+
+}
+
+
+.job-card .btn a {
+
+    display:inline-block;
+
+    padding:10px 30px;
+
+    border-radius:30px;
+
+    background:#0066cc;
+
+    color:#fff;
+
+    text-decoration:none;
+
+    transition:.3s;
+
+}
+
+
+.job-card .btn a:hover {
+
+    background:#004a99;
+
+}
+
+
+
+/* Responsive */
+
+@media(max-width:900px){
+
+    .job-list {
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+#menubar ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+#menubar .menu-link {
+    font-size: 20px;       /* tăng kích thước chữ */
+    font-weight: bold;
+    color: #333;
+    padding: 15px 25px;
+    position: relative;
+    text-decoration: none;
+}
+
+
+/* hiệu ứng gạch chân khi hover */
+#menubar .menu-link::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 5px;
+    width: 0;
+    height: 3px;
+    background-color: #007bff;
+    transition: 0.3s;
+    transform: translateX(-50%);
+}
+
+
+#menubar .menu-link:hover::after {
+    width: 80%;
+}
+
+
+/* nút liên hệ */
+#menubar .accent {
+    background-color: #0066cc;
+    color: #fff;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+footer {
+    background-color: #eaf4ff; /* xanh dương nhạt */
+    padding: 50px 8% 20px;
+}
+
+
+/* bố cục footer */
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+/* phần logo + thông tin công ty giữ bên trái */
+footer > div:first-child {
+    text-align: left;
+}
+
+
+/* logo */
+footer .logo img {
+    width: 180px;
+    margin-bottom: 20px;
+}
+
+
+/* thông tin công ty */
+footer > div:first-child p:not(.logo) {
+    font-size: 16px;
+    line-height: 1.8;
+    font-weight: 500;
+    color: #333;
+}
+
+
+/* SNS */
+.sns {
+    display: flex;
+    gap: 18px;
+    list-style: none;
+    padding: 0;
+    margin-top: 25px;
+}
+
+
+.sns li a {
+    width: auto;
+    height: auto;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: transparent; /* xóa nền xanh */
+    color: #0066cc; /* màu icon xanh */
+    
+    border-radius: 0;
+    font-size: 24px;
+    
+    transition: 0.3s;
+}
+
+/* hiệu ứng khi rê chuột */
+.sns li a:hover {
+    color: #004999;
+    transform: translateY(-3px);
+}
+
+/* phần menu chuyển sang bên phải */
+footer .menu {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+footer .menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+footer .menu .title {
+    position: relative;  /* thêm lại dòng này */
+
+    padding: 0;
+    margin-right: 25px;
+
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+}
+
+footer .menu ul:not(:last-child) .title::after {
+    content: "|";
+
+    position: absolute;
+    right: -13px;
+    top: 0;
+
+    color: #999;
+}
+/* copyright xuống dưới */
+footer small {
+    width: 100%;
+
+    display: block;
+    text-align: center;
+
+    margin-top: 40px;
+    padding-top: 20px;
+
+    border-top: 1px solid #c5d9ee;
+
+    color: #666;
+}
+
+.optional-badge {
+    display: inline-block;
+
+    background-color: #777;
+    color: #fff;
+
+    font-size: 12px;
+
+    padding: 3px 8px;
+
+    border-radius: 3px;
+
+    margin-left: 8px;
+}
+
+/* Kích thước chung cho ảnh slider */
+.slideimg .img > div {
+    width: 300px;
+    height: 200px;
+    overflow: hidden;
+}
+
+.slideimg .img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+#link5 {
+    background-color: #eef7fb;
+	padding: 80px 0; 
+}
+
+#link5 h4 {
+    color: #2b6f9e;
+}
+
+#link5 .list {
+    background-color: #ffffff;
+}
+
+/* 募集要項 - font style */
+#link1 {
+    font-family: "Noto Sans JP", sans-serif;
+}
+
+#link1 h2 {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+#link1 h2 span {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    margin-top: 10px;
+}
+
+#link1 > .flex1 .text > p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #555;
+}
+
+/* Nội dung trong card */
+#link1 .job-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #333;
+    margin: 15px 0 10px;
+}
+
+#link1 .job-card p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #555;
+}
+
+/* 福利厚生 - font style */
+#link4 {
+    font-family: "Noto Sans JP", sans-serif;
+}
+
+#link4 h2 {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+#link4 h2 span {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    margin-top: 10px;
+}
+
+/* Phần mô tả dưới tiêu đề */
+#link4 > p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #555;
+}
+
+/* Tiêu đề từng chế độ */
+#link4 .benefit-card h4 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #333;
+    margin: 15px 0 10px;
+}
+
+/* Nội dung */
+#link4 .benefit-card p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #555;
+    letter-spacing: 0.05em;
+}
+
+#link4 .benefit-card {
+    padding: 25px;
+    border-radius: 12px;
+}
+
+/* 働く環境 - font style */
+#link3 {
+    font-family: "Noto Sans JP", sans-serif;
+}
+
+#link3 h2 {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #333;
+}
+
+#link3 h2 span {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    margin-top: 10px;
+    color: #34a1e9;
+}
+
+/* Nội dung mô tả */
+#link3 .text p {
+    font-size: 16px;
+    line-height: 1.9;
+    color: #555555;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+}
+
+/* Ảnh */
+#link3 .image img {
+    width: 100%;
+    border-radius: 12px;
+}
+
+/* 仕事内容 - font style */
+#link2 {
+    font-family: "Noto Sans JP", sans-serif;
+}
+
+#link2 h2 {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #333;
+}
+
+#link2 h2 span {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    margin-top: 10px;
+    color: #34a1e9;
+}
+
+/* Mô tả dưới tiêu đề */
+#link2 > p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #555;
+    letter-spacing: 0.05em;
+}
+
+/* Tiêu đề từng công việc */
+#link2 .job-card h4 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+/* Nội dung mô tả */
+#link2 .job-card p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #555;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+}
+
+/* Ảnh */
+#link2 .job-card img {
+    width: 100%;
+    border-radius: 12px;
+}
+
+#link2 .job-card {
+    padding: 25px;
+}
+
+#link2 .job-card .image {
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+#link2 .job-card img {
+    transition: .3s;
+}
+
+#link2 .job-card img:hover {
+    transform: scale(1.05);
+}
+
+/* 採用プロセス - font style */
+#link5 {
+    font-family: "Noto Sans JP", sans-serif;
+}
+
+#link5 h2 {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #333;
+}
+
+#link5 h2 span {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    margin-top: 10px;
+    color: #34a1e9;
+}
+
+/* Mô tả */
+#link5 > p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #555;
+    letter-spacing: 0.05em;
+}
+
+/* Tiêu đề từng bước */
+#link5 .text h4 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* =========================
+   FAQ
+========================= */
+
+#faq{
+    padding:80px 0;
+    background:#fff;
+    font-family:"Noto Sans JP",sans-serif;
+	padding-top: 10px !important;
+}
+
+#faq h2{
+    font-size:36px;
+    font-weight:700;
+    letter-spacing:.08em;
+    color:#333;
+}
+
+#faq h2 span{
+    display:block;
+    margin-top:10px;
+    font-size:14px;
+    font-weight:500;
+    letter-spacing:.15em;
+    color:#34a1e9;
+}
+
+.faq-list{
+    max-width:1000px;
+    margin:50px auto 0;
+}
+
+.faq-item {
+    border-bottom: 1px solid #e5e5e5;
+    transition: 0.3s;
+}
+
+.faq-item:hover {
+    background: #e8f1fb;
+    border-color: #7aa7d9;
+    transform: translateY(-2px);
+}
+.faq-item:last-child{
+    border-bottom:1px solid #ddd;
+}
+
+.faq-item summary{
+    list-style:none;
+    cursor:pointer;
+    padding:25px 50px 25px 0;
+    position:relative;
+    font-size:18px;
+    font-weight:600;
+    color:#333;
+}
+
+.faq-item summary::-webkit-details-marker{
+    display:none;
+}
+
+/* dấu + */
+.faq-item summary::after{
+    content:"+";
+    position:absolute;
+    right:15px;
+    top:50%;
+    transform:translateY(-50%);
+    font-size:34px;
+    color:#2f6fb3;
+    font-weight:300;
+}
+
+/* dấu × khi mở */
+.faq-item[open] summary::after{
+    content:"×";
+    color:#d63b3b;
+}
+
+.faq-answer{
+    padding:0 20px 25px;
+    font-size:16px;
+    line-height:2;
+    color:#555;
+}
+
+.menu-link {
+    font-size: 12px;        /* chữ nhỏ hơn */
+    font-weight: 600;
+    padding: 8px 5px;       /* giảm khoảng cách trong mỗi mục */
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.navbar .nav {
+    gap: 2px;       
+}
+
+.btn.accent {
+    font-size: 12px;
+    padding: 6px 12px;
+    white-space: nowrap;
+}
+
+#menubar:not(.small-screen) .menu-link {
+    font-size: 14px !important;
+    padding: 9px 8px !important;
+}
+
+#menubar:not(.small-screen) .nav {
+    gap: 4px !important;
+}
+
+#menubar:not(.small-screen) .btn.accent {
+    font-size: 14px !important;
+    padding: 9px 16px !important;
+}
+
+/* スマホ対応 */
+@media screen and (max-width: 768px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    h2 span {
+        font-size: 12px;
+    }
+
+    p {
+        line-height: 1.8;
+    }
+
+}
+
+@media screen and (max-width:768px){
+
+    .flex1 {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .flex1 .text {
+        width: 100%;
+        text-align: center;
+    }
+
+    .flex1 .image img {
+        width: 100%;
+        height: auto;
+    }
+
+}
+
+@media screen and (max-width:768px){
+
+    .job-list {
+        display: block;
+    }
+
+    .job-card {
+        margin-bottom: 30px;
+    }
+
+    .job-card .image img {
+        width:100%;
+    }
+
+}
+
+
+@media screen and (max-width:768px){
+
+    .faq-list {
+        width:90%;
+        margin:30px auto 0;
+    }
+
+    .faq-item summary {
+        font-size:15px;
+        padding:15px;
+    }
+
+    .faq-answer {
+        padding:0 15px 20px;
+        font-size:14px;
+    }
+
+}
+
+@media screen and (max-width:768px){
+
+    #menubar {
+        width:100%;
+    }
+
+    #menubar ul {
+        display:block;
+    }
+
+}
+
+img {
+    max-width:100%;
+    height:auto;
+}
+
+@media screen and (min-width:769px) and (max-width:1024px){
+
+    .job-list {
+        gap:20px;
+    }
+
+    .menu-link {
+        font-size:13px;
+    }
+
+}
+
+@media screen and (max-width:768px){
+
+    .bleed-x-parts {
+        overflow: hidden;
+    }
+
+    .slideimg .img {
+        display: flex;
+        flex-wrap: nowrap;
+    }
+
+    .slideimg .img > div {
+        flex: 0 0 auto;
+    }
+
+    .slideimg img {
+        height: 80px;
+        width: auto;
+        max-width: none;
+        object-fit: cover;
+    }
+
+}
+
+/* 中央コンテンツ */
+
+.miyama-content h2{
+font-size:2rem;
+font-weight:bold;
+}
+
+
+.miyama-content h2 span{
+display:block;
+font-size:0.8rem;
+letter-spacing:2px;
+margin-top:10px;
+}
+
+/* icon card */
+
+.miyama-card i{
+
+font-size:40px;
+
+color:#0066cc;
+
+margin-bottom:15px;
+
+}
+
+
+.miyama-card h3{
+
+font-size:1.2rem;
+
+margin-bottom:10px;
+
+}
+
+
+.miyama-card p{
+
+font-size:0.95rem;
+
+line-height:1.8;
+
+}
+
+
+
+/* message */
+
+.message{
+
+    margin-top:40px;
+
+    font-weight:bold;
+
+    text-align:center;
+
+    font-size:1.2rem;
+
+    line-height:1.8;
+
+}
+
+/* 左側斜め */
+
+/* =========================
+   Miyama Card
+========================= */
+
+.miyama-card{
+
+display:flex;
+
+align-items:flex-start;
+
+gap:15px;
+
+padding:20px;
+
+}
+
+
+.miyama-card i{
+
+font-size:35px;
+
+color:#0066cc;
+
+flex-shrink:0;
+
+}
+
+
+.miyama-card-text h3{
+
+font-size:1.1rem;
+
+margin-bottom:8px;
+
+}
+
+
+.miyama-card-text p{
+
+font-size:0.9rem;
+
+line-height:1.7;
+
+margin:0;
+
+}
+
+
+
+/* =========================
+   左右画像
+   3枚重ね表示
+========================= */
+
+
+.miyama-images{
+
+    position:relative;
+
+    width:220px;
+
+    height:560px;
+
+    margin:auto;
+
+}
+
+
+@media (min-width:992px){
+
+    .miyama-images{
+
+        transform:translateY(60px);
+
+    }
+
+}
+
+
+
+/* 共通画像 */
+
+.miyama-images img{
+
+position:absolute;
+
+width:160px;
+
+height:160px;
+
+object-fit:cover;
+
+background:#fff;
+
+padding:5px;
+
+border:3px solid #fff;
+
+border-radius:0;
+
+box-shadow:
+0 8px 18px rgba(0,0,0,0.12);
+
+transition:0.4s ease;
+
+}
+
+
+
+/* 1枚目 */
+
+.miyama-images .img-1{
+
+top:20px;
+
+left:0;
+
+z-index:1;
+
+}
+
+
+
+/* 2枚目 */
+
+.miyama-images .img-2{
+
+top:180px;
+
+left:50px;
+
+z-index:2;
+
+}
+
+
+
+/* 3枚目 */
+
+.miyama-images .img-3{
+
+top:340px;
+
+left:0;
+
+z-index:3;
+
+}
+
+
+
+/* =========================
+   左側の角度
+========================= */
+
+
+.left-images .img-1{
+
+transform:rotate(-4deg);
+
+}
+
+
+.left-images .img-2{
+
+transform:rotate(5deg);
+
+}
+
+
+.left-images .img-3{
+
+transform:rotate(-3deg);
+
+}
+
+
+
+/* =========================
+   右側の角度
+========================= */
+
+
+.right-images .img-1{
+
+transform:rotate(4deg);
+
+}
+
+
+.right-images .img-2{
+
+transform:rotate(-5deg);
+
+}
+
+
+.right-images .img-3{
+
+transform:rotate(3deg);
+
+}
+
+
+
+/* =========================
+   Hover
+========================= */
+
+
+.miyama-images img:hover{
+
+transform:rotate(0deg) scale(1.05);
+
+z-index:10;
+
+box-shadow:
+0 12px 25px rgba(0,0,0,0.2);
+
+}
+
+
+
+/* =========================
+   Section layout
+========================= */
+
+
+#link3 .container{
+
+max-width:1400px;
+
+}
+
+
+#link3 .row{
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+}
+
+
+#link3 .miyama-content{
+
+width:100%;
+
+}
+
+.zoom-image{
+
+cursor:pointer;
+
+}
+
+
+.zoom-image:hover{
+
+opacity:0.85;
+
+}
+
+/* =====================
+   Image Viewer
+===================== */
+
+#imageViewer{
+
+display:none;
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:rgba(0,0,0,0.85);
+
+z-index:9999;
+
+justify-content:center;
+align-items:center;
+
+}
+
+
+.viewer-content{
+
+text-align:center;
+
+}
+
+
+#viewerImage{
+
+max-width:80vw;
+
+max-height:75vh;
+
+}
+
+
+#viewerCaption{
+
+color:white;
+
+font-size:16px;
+
+font-weight:normal;
+
+margin-top:15px;
+
+}
+
+
+.close-btn{
+
+position:absolute;
+
+top:20px;
+
+right:30px;
+
+font-size:40px;
+
+color:white;
+
+cursor:pointer;
+
+}
+
+
+.prev-btn,
+.next-btn{
+
+background:none;
+
+border:none;
+
+color:white;
+
+font-size:50px;
+
+cursor:pointer;
+
+padding:20px;
+
+}
+
+
+.close-btn:hover{
+
+background:#0066cc;
+
+transform:rotate(90deg);
+
+}
+
+
+/* nút chuyển ảnh */
+
+.prev-btn,
+.next-btn{
+
+position:absolute;
+
+top:50%;
+
+transform:translateY(-50%);
+
+background:none;
+
+border:none;
+
+color:white;
+
+font-size:70px;
+
+cursor:pointer;
+
+}
+
+
+/* trái */
+
+.prev-btn{
+
+left:50px;
+
+}
+
+
+/* phải */
+
+.next-btn{
+
+right:50px;
+
+}
+
+
+.prev-btn:hover,
+.next-btn:hover,
+.close-btn:hover{
+
+color:#00aaff;
+
+}
+
+
+
+/* ảnh nhỏ */
+
+.gallery-image{
+
+cursor:pointer;
+
+}
+
+/* Footer Map */
+
+.footer-map{
+
+width:130%;
+
+margin-left:100px;
+
+overflow:hidden;
+
+border-radius:10px;
+
+box-shadow:
+0 5px 20px rgba(0,0,0,0.15);
+
+}
+
+
+.footer-map iframe{
+
+width:100%;
+
+height:280px;
+
+display:block;
+
+}
+
+
+/* Footer layout */
+
+footer .row{
+
+display:flex;
+
+flex-direction:row;
+
+align-items:flex-start;
+
+}
+
+
+footer .col-lg-6{
+
+width:50%;
+
+}
+
+.footer-menu{
+
+width:100%;
+
+display:flex;
+
+justify-content:center;
+
+}
+
+
+.footer-menu ul{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+list-style:none;
+
+padding:0;
+
+margin:0;
+
+}
+
+
+.footer-menu li{
+
+display:flex;
+
+align-items:center;
+
+}
+
+
+.footer-menu li:not(:last-child)::after{
+
+content:"";
+
+display:inline-block;
+
+width:1px;
+
+height:18px;
+
+background:#999;
+
+margin:0 25px;
+
+}
+
+
+.footer-menu a{
+
+color:#333;
+
+text-decoration:none;
+
+font-size:15px;
+
+font-weight:bold;
+
+white-space:nowrap;
+
+transition:.3s;
+
+}
+
+
+.footer-menu a:hover{
+
+color:#0066cc;
+
+}
+
+/* =========================
+   Miyama section
+========================= */
+
+.miyama-content {
+    max-width: 850px;
+    margin:auto;
+}
+
+.miyama-character{
+    display:flex;
+    justify-content:center;
+    margin-top:30px;
+}
+
+.miyama-character img{
+    width:120px;
+    height:auto;
+}
+
+.miyama-character img{
+
+    width:120px;
+    height:auto;
+
+    animation:bounce 3s infinite;
+
+}
+
+
+@keyframes bounce{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    10%{
+        transform:translateY(-15px);
+    }
+
+    20%{
+        transform:translateY(0);
+    }
+
+    30%{
+        transform:translateY(-8px);
+    }
+
+    40%{
+        transform:translateY(0);
+    }
+
+}
+
+.job-card,
+.job-card:hover,
+.job-card:focus {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ================================
+   FOOTER - DESKTOP
+================================ */
+
+footer {
+    width: 100%;
+    padding: 50px 5%;
+    box-sizing: border-box;
+}
+
+footer .row {
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Logo */
+footer .logo img {
+    max-width: 220px;
+    height: auto;
+    display: block;
+}
+
+/* Thông tin công ty */
+footer .col-lg-6:first-child {
+    min-width: 0;
+}
+
+footer p {
+    overflow-wrap: anywhere;
+}
+
+footer p a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* SNS */
+footer .sns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 0;
+    margin: 20px 0 0;
+    list-style: none;
+}
+
+footer .sns li {
+    flex: 0 0 auto;
+}
+
+footer .sns a {
+    font-size: 22px;
+    text-decoration: none;
+}
+
+/* Google Map */
+.footer-map {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.footer-map iframe {
+    display: block;
+    width: 100%;
+    height: 350px;
+    border: 0;
+}
+
+/* Footer menu */
+.footer-menu {
+    width: 100%;
+    margin-top: 40px;
+}
+
+.footer-menu ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 25px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.footer-menu li {
+    flex: 0 0 auto;
+}
+
+.footer-menu a {
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Copyright */
+footer > small {
+    display: block;
+    text-align: center;
+    margin-top: 30px;
+}
+
+
+/* ================================
+   TABLET / iPad
+================================ */
+
+@media (max-width: 991px) {
+
+    footer {
+        padding: 40px 30px;
+    }
+
+    footer .row {
+        display: flex;
+        flex-direction: column;
+    }
+
+    footer .col-lg-6 {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    /* Map xuống dưới thông tin công ty */
+    footer .col-lg-6:last-child {
+        margin-top: 35px;
+    }
+
+    .footer-map iframe {
+        width: 100%;
+        height: 320px;
+    }
+
+    .footer-menu ul {
+        gap: 12px 20px;
+    }
+
+}
+
+
+/* ================================
+   SMARTPHONE
+================================ */
+
+@media (max-width: 767px) {
+
+    footer {
+        padding: 35px 20px 25px;
+    }
+
+    /* Logo */
+    footer .logo {
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    footer .logo img {
+        width: 180px;
+        max-width: 80%;
+        margin: 0 auto;
+    }
+
+    /* Company information */
+    footer .col-lg-6:first-child {
+        text-align: center;
+    }
+
+    footer p {
+        margin-bottom: 12px;
+        line-height: 1.7;
+    }
+
+    /* Địa chỉ không bị tràn */
+    footer p a {
+        display: inline;
+        overflow-wrap: anywhere;
+    }
+
+    /* SNS */
+    footer .sns {
+        justify-content: center;
+        gap: 18px;
+        margin-top: 20px;
+    }
+
+    footer .sns a {
+        font-size: 22px;
+    }
+
+    /* Map */
+    footer .col-lg-6:last-child {
+        margin-top: 30px;
+    }
+
+    .footer-map {
+        width: 100%;
+    }
+
+    .footer-map iframe {
+        width: 100%;
+        height: 280px;
+    }
+
+    /* Footer menu */
+    .footer-menu {
+        margin-top: 30px;
+    }
+
+    .footer-menu ul {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+
+    .footer-menu li {
+        width: 100%;
+    }
+
+    .footer-menu a {
+        display: block;
+        padding: 5px 0;
+        white-space: normal;
+    }
+
+    /* Copyright */
+    footer > small {
+        display: block;
+        text-align: center;
+        line-height: 1.6;
+        margin-top: 25px;
+    }
+}
+
+
+/* ================================
+   VERY SMALL PHONE
+================================ */
+
+@media (max-width: 400px) {
+
+    footer {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    footer .logo img {
+        width: 160px;
+    }
+
+    footer p {
+        font-size: 14px;
+    }
+
+    .footer-map iframe {
+        height: 250px;
+    }
+
+    footer .sns {
+        gap: 15px;
+    }
+
+    footer .sns a {
+        font-size: 20px;
+    }
+
+    footer > small {
+        font-size: 11px;
+    }
+}
+
+/* ================================
+   FOOTER MAP + MENU CĂN GIỮA
+================================ */
+
+/* Khối chứa bản đồ */
+footer .col-12.col-lg-6 {
+    display: flex;
+    justify-content: center;
+}
+
+/* Bản đồ */
+footer .footer-map {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+footer .footer-map iframe {
+    display: block;
+    width: 100%;
+    height: 350px;
+    border: 0;
+}
+
+
+/* ================================
+   FOOTER MENU
+================================ */
+
+footer .footer-menu {
+    width: 100%;
+    margin: 40px auto 0;
+    text-align: center;
+}
+
+footer .footer-menu ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    width: 100%;
+    max-width: 1000px;
+
+    margin: 0 auto;
+    padding: 0;
+
+    list-style: none;
+
+    /* Khoảng cách giữa các mục */
+    column-gap: 25px;
+    row-gap: 12px;
+}
+
+footer .footer-menu li {
+    margin: 0;
+    padding: 0;
+    flex: 0 0 auto;
+}
+
+footer .footer-menu a {
+    display: inline-block;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+
+/* ================================
+   TABLET / iPad
+================================ */
+
+@media (max-width: 991px) {
+
+    footer .col-12.col-lg-6 {
+        width: 100%;
+        display: block;
+    }
+
+    footer .footer-map {
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    footer .footer-menu {
+        width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+    }
+
+    footer .footer-menu ul {
+        width: 100%;
+        max-width: 800px;
+
+        justify-content: center;
+        align-items: center;
+
+        margin-left: auto;
+        margin-right: auto;
+
+        flex-wrap: wrap;
+    }
+
+    footer .footer-menu li {
+        width: auto;
+        text-align: center;
+    }
+
+    footer .footer-menu a {
+        width: auto;
+        text-align: center;
+    }
+}
+
+
+/* ================================
+   SMARTPHONE
+================================ */
+
+@media (max-width: 767px) {
+
+    footer .footer-menu {
+        width: 100%;
+        text-align: center;
+    }
+
+    footer .footer-menu ul {
+        display: flex;
+
+        /* QUAN TRỌNG: vẫn xếp ngang */
+        flex-direction: row;
+
+        /* Không đủ chỗ thì tự xuống dòng */
+        flex-wrap: wrap;
+
+        justify-content: center;
+        align-items: center;
+
+        width: 100%;
+        margin: 0 auto;
+
+        column-gap: 18px;
+        row-gap: 12px;
+    }
+
+    footer .footer-menu li {
+        width: auto;
+        flex: 0 0 auto;
+        text-align: center;
+    }
+
+    footer .footer-menu a {
+        width: auto;
+        display: inline-block;
+        white-space: nowrap;
+    }
+
+    footer .footer-map iframe {
+        height: 280px;
+    }
+}
+
+
+/* ========================================
+   MIYAMA CITY - MOBILE / TABLET IMAGES
+======================================== */
+
+/* Mặc định: ẩn ảnh mobile */
+.miyama-mobile-images {
+    display: none;
+}
+
+
+/* ========================================
+   TABLET / iPad
+======================================== */
+
+@media (max-width: 991px) {
+
+    /* Ẩn ảnh hai bên của desktop */
+    #link3 .left-images,
+    #link3 .right-images {
+        display: none;
+    }
+
+    /* Nội dung chính chiếm toàn bộ chiều rộng */
+    #link3 .col-lg-8 {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    #link3 .miyama-content {
+        width: 100%;
+        max-width: 900px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    /* Hiện ảnh mobile */
+    #link3 .miyama-mobile-images {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+
+        width: 100%;
+        gap: 15px;
+        margin: 30px auto;
+    }
+
+    /* Ảnh */
+    #link3 .miyama-mobile-images img {
+         width: calc((100% - 30px) / 3);
+        height: 220px;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        display: block;
+        cursor: pointer;
+    }
+
+    /* Nội dung card */
+    #link3 .miyama-list {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    #link3 .miyama-card {
+        flex: 1 1 350px;
+        max-width: 420px;
+    }
+
+}
+
+
+/* ========================================
+   SMARTPHONE
+======================================== */
+
+@media (max-width: 767px) {
+
+    #link3 .container {
+        width: 100%;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    #link3 .miyama-content {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    /* Đoạn giới thiệu */
+    #link3 .miyama-content > p.c {
+        width: 100%;
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+    }
+
+    /* ====================================
+       ẢNH
+    ==================================== */
+
+    #link3 .miyama-mobile-images {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+
+        width: 100%;
+        gap: 8px;
+
+        margin: 25px auto 30px;
+    }
+
+    #link3 .miyama-mobile-images img {
+         width: calc((100% - 16px) / 3);
+        max-width: none;
+
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+    }
+
+
+    /* ====================================
+       4 NỘI DUNG
+    ==================================== */
+
+    #link3 .miyama-list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: stretch;
+
+        width: 100%;
+        gap: 15px;
+
+        margin-top: 30px !important;
+    }
+
+    #link3 .miyama-card {
+        flex: 1 1 100%;
+        width: 100%;
+        max-width: 500px;
+
+        box-sizing: border-box;
+    }
+
+
+    /* ====================================
+       MESSAGE
+    ==================================== */
+
+    #link3 .message {
+        width: 100%;
+        margin: 30px auto 0;
+        text-align: center;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+    }
+
+
+    /* ====================================
+       CHARACTER
+    ==================================== */
+
+    #link3 .miyama-character {
+        width: 100%;
+        text-align: center;
+        margin-top: 25px !important;
+    }
+
+    #link3 .miyama-character img {
+        max-width: 180px;
+        width: 60%;
+        height: auto;
+    }
+
+}
+
+
+/* ========================================
+   VERY SMALL PHONE
+======================================== */
+
+@media (max-width: 400px) {
+
+    #link3 .miyama-mobile-images {
+        gap: 8px;
+    }
+
+    #link3 .miyama-mobile-images img {
+        width: calc(50% - 4px);
+        max-width: 160px;
+    }
+
+    #link3 .miyama-card {
+        padding: 15px;
+    }
+
+    #link3 .miyama-content > p.c {
+        font-size: 14px;
+    }
+
+}
+
+
+@media (max-width: 991px) {
+
+    #link3 .miyama-mobile-images img {
+        width: calc((100% - 30px) / 3) !important;
+        height: calc((100vw - 60px) / 3) !important;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+    }
+}
+
+@media (max-width: 767px) {
+
+    #link3 .miyama-mobile-images img {
+        width: calc((100% - 16px) / 3) !important;
+        height: calc((100vw - 46px) / 3) !important;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+    }
+}
+
+
+/* ========================================
+   3 ẢNH DƯỚI - MOBILE / TABLET
+======================================== */
+
+@media (max-width: 991px) {
+
+    #link3 .mobile-right-images {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+
+        justify-content: center !important;
+        align-items: center !important;
+
+        width: 100% !important;
+        max-width: 700px !important;
+
+        margin: 30px auto !important;
+        padding: 0 !important;
+
+        gap: 15px !important;
+
+        /* Quan trọng */
+        transform: none !important;
+    }
+
+    #link3 .mobile-right-images img {
+        display: block !important;
+
+        width: calc((100% - 30px) / 3) !important;
+        height: auto !important;
+
+        aspect-ratio: 1 / 1 !important;
+
+        object-fit: cover !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        transform: none !important;
+    }
+}
+
+
+/* ========================================
+   ĐIỆN THOẠI
+======================================== */
+
+@media (max-width: 767px) {
+
+    #link3 .mobile-right-images {
+        width: 100% !important;
+        max-width: 100% !important;
+
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+
+        justify-content: center !important;
+        align-items: center !important;
+
+        gap: 8px !important;
+
+        margin: 25px auto 30px !important;
+    }
+
+    #link3 .mobile-right-images img {
+        width: calc((100% - 16px) / 3) !important;
+        height: auto !important;
+
+        aspect-ratio: 1 / 1 !important;
+
+        object-fit: cover !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+}
+
+/* ========================================
+   IMAGE MODAL
+======================================== */
+
+.image-modal {
+    display: none;
+
+    position: fixed;
+    z-index: 99999;
+
+    left: 0;
+    top: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.85);
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+/* Ảnh phóng to */
+.image-modal img {
+    max-width: 90%;
+    max-height: 90vh;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+
+    display: block;
+
+    border-radius: 5px;
+
+    box-shadow: 0 5px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Nút X */
+.image-modal-close {
+    position: absolute;
+
+    top: 20px;
+    right: 30px;
+
+    color: white;
+
+    font-size: 45px;
+    font-weight: 300;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    z-index: 100000;
+}
+
+.image-modal-close:hover {
+    opacity: 0.7;
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 767px) {
+
+    .image-modal {
+        padding: 15px;
+    }
+
+    .image-modal img {
+        max-width: 95%;
+        max-height: 85vh;
+    }
+
+    .image-modal-close {
+        top: 15px;
+        right: 20px;
+        font-size: 38px;
+    }
+}
